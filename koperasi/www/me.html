@@ -1,0 +1,120 @@
+{% from "frappe/templates/includes/avatar_macro.html" import avatar %}
+{% extends "templates/web.html" %}
+
+{% block style %}
+<style>
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.125rem 0.625rem;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background-color: white;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        margin-left: 0.5rem;
+        vertical-align: middle;
+    }
+
+    .status-active {
+        color: #15803d;
+        /* green-700 */
+    }
+
+    .status-inactive {
+        color: #dc2626;
+        /* red-600 */
+    }
+
+    .status-dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        margin-right: 0.375rem;
+    }
+
+    .bg-green-600 {
+        background-color: #16a34a;
+    }
+
+    .bg-red-600 {
+        background-color: #dc2626;
+    }
+</style>
+<script src="https://cdn.tailwindcss.com"></script>
+{% endblock %}
+
+{% block title %}
+{{ _("My Account") }}
+{% endblock %}
+
+{% block page_content %}
+<div class="my-account-container py-8">
+    <div class="bg-gradient-to-r from-red-600 to-red-800 text-white rounded-xl p-6 shadow-lg mb-8">
+        <div class="flex items-center">
+            <div class="mr-4">
+                {{ avatar(current_user.name) }}
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold">{{ current_user.full_name }}</h1>
+                <div class="mt-2">
+                    <span
+                        class="status-badge {{ 'status-active' if koperasi_status == 'Active' else 'status-inactive' }}">
+                        <span
+                            class="status-dot {{ 'bg-green-600' if koperasi_status == 'Active' else 'bg-red-600' }}"></span>
+                        {{ koperasi_status }}
+                    </span>
+                </div>
+            </div>
+            <div class="ml-auto">
+                <a href="/portal"
+                    class="bg-white/20 hover:bg-white/30 text-white font-medium py-2 px-4 rounded-lg transition text-sm">
+                    Kembali ke Portal
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row account-info d-flex flex-column">
+        <!-- Standard Frappe My Account Links -->
+        <div class="col d-flex justify-content-between align-items-center mb-4 p-4 bg-white rounded shadow-sm">
+            <div>
+                <div class="my-account-item font-bold text-gray-800">{{ _("Edit Profile") }}</div>
+                <div class="my-account-item-desc text-sm text-gray-500">{{ _("Update your profile details") }}</div>
+            </div>
+            <span class="my-account-item-link">
+                <a href="/update-profile/{{ user }}" class="text-red-600 hover:text-red-700 font-medium">
+                    {{ _("Edit Profile") }}
+                </a>
+            </span>
+        </div>
+
+        <div class="col d-flex justify-content-between align-items-center mb-4 p-4 bg-white rounded shadow-sm">
+            <div>
+                <div class="my-account-item font-bold text-gray-800">{{ _("Reset Password") }}</div>
+                <div class="my-account-item-desc text-sm text-gray-500">{{ _("Reset the password for your account") }}
+                </div>
+            </div>
+            <span class="my-account-item-link">
+                <a href="/update-password" class="text-red-600 hover:text-red-700 font-medium">
+                    {{ _("Reset Password") }}
+                </a>
+            </span>
+        </div>
+
+        <div class="col d-flex justify-content-between align-items-center mb-4 p-4 bg-white rounded shadow-sm">
+            <div>
+                <div class="my-account-item font-bold text-gray-800">{{_("Manage third party apps") }}</div>
+                <div class="my-account-item-desc text-sm text-gray-500">{{_("To manage your authorized third party
+                    apps") }}</div>
+            </div>
+            <span class="my-account-item-link">
+                <a href="/third_party_apps" class="text-red-600 hover:text-red-700 font-medium">
+                    {{_("Manage your apps") }}
+                </a>
+            </span>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

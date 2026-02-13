@@ -5,3 +5,16 @@
 tags
 node_modules
 __pycache__
+# local/temp
+*.bak
+*.save
+cookies.txt
+__pycache__/
+*.pyc
+
+# local/temp
+*.bak
+*.save
+cookies.txt
+__pycache__/
+*.pyc
